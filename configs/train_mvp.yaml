@@ -1,0 +1,11 @@
+# WP4 pre-registered MVP training matrix. Do not run before the pre-registration commit.
+name: mvp
+dataset: data/mvp_v1
+out: results/runs
+tasks: [A, B]
+models: [m0, m2, m5, m3]
+splits:
+  - {kind: iid}
+  - {kind: ood, column: nom_v, threshold: 9.0}
+n_train: [50, 200, null]
+seeds: [0, 1, 2]

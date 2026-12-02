@@ -1,0 +1,13 @@
+# WP4 smoke training: tiny budgets on the committed sample fixture.
+name: smoke
+dataset: data/sample
+out: results/runs
+tasks: [A, B]
+models: [m2, m5]
+splits:
+  - {kind: iid}
+n_train: [null]
+seeds: [0, 1]
+hparams:
+  m2: {hidden: 16, max_epochs: 3, patience: 2, batch_size: 32}
+  m5: {k: 2, hidden: 16, max_epochs: 3, patience: 2, batch_size: 32}

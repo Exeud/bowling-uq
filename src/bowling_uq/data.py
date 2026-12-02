@@ -214,18 +214,20 @@ def input_columns(kind: str = "nominal") -> list[str]:
     return NOMINAL_COLS if kind == "nominal" else REALISED_COLS
 
 
-def task_a(df: pd.DataFrame, kind: str = "nominal") -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def task_a(df: pd.DataFrame, kind: str = "nominal", return_run_ids: bool = False) -> tuple[np.ndarray, ...]:
     """T-A arrays ``(X, y, design_id)`` for the runs that reached the head-pin plane."""
     rows = df[df["entry_x"].notna() & df["entry_angle"].notna()]
     X = rows[input_columns(kind)].to_numpy(dtype=np.float64)
     y = rows[TASK_A_TARGETS].to_numpy(dtype=np.float64)
-    return X, y, rows["design_id"].to_numpy()
+    out = (X, y, rows["design_id"].to_numpy())
+    return out + (rows["run_id"].to_numpy(),) if return_run_ids else out
 
 
-def task_b(df: pd.DataFrame, kind: str = "nominal") -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def task_b(df: pd.DataFrame, kind: str = "nominal", return_run_ids: bool = False) -> tuple[np.ndarray, ...]:
     """T-B arrays ``(X, pins_down, design_id)`` for every run."""
     X = df[input_columns(kind)].to_numpy(dtype=np.float64)
-    return X, df["pins_down"].to_numpy(dtype=np.int64), df["design_id"].to_numpy()
+    out = (X, df["pins_down"].to_numpy(dtype=np.int64), df["design_id"].to_numpy())
+    return out + (df["run_id"].to_numpy(),) if return_run_ids else out
 
 
 # ── Normalisation ────────────────────────────────────────────────────────────

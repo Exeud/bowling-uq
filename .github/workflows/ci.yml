@@ -26,4 +26,5 @@ jobs:
           ruff format --check .
       - name: Pytest
         run: pytest
-      # WP4.5 adds a smoke job: M2 + M5 on data/sample, 2 seeds, <= 5 min.
+      - name: Train smoke
+        run: python -m bowling_uq.train configs/train_smoke.yaml --out ${{ runner.temp }}/runs
