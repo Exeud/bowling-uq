@@ -33,6 +33,26 @@ configs/design_*.yaml ──► bowling_uq.design ──► data/<id>/{sim_setti
   optionally lane oil (plan §4.2). The outcome spread is "the distribution under noise model N".
 - **Datasets are immutable.** A change to settings or the scene means a new dataset id.
 
+## Known simulator limitations
+
+- **No kickback plates.** Each trial clones the lane's static colliders, and there are no side
+  walls at the pin deck, so corner pins never benefit from the rebounds that take out the 7 and
+  10 on a real lane. Together with the light 10 lb ball this holds the strike rate down to ≈
+  1.3% even for pocket hits (they mostly leave the 7 and/or 10). This is noted as a **limitation
+  of `mvp_v1`**: the gutters and the deck walls will be reworked in the scene and the dataset
+  regenerated under a new id. P(strike) metrics in the evaluation are weak in the meantime;
+  the pre-registration already predicts this. The ball-in-gutter behaviour is the harness's
+  removal rule, not real gutters — the lane is narrower than a regulation guttered lane.
+- **Δt 0.005 s.** Ball trajectory errors are far below the release noise, but the pin cascade is
+  chaotic: the same input re-run with a different converged time step agrees only ≈ 60% run for
+  run. The evaluation therefore treats pinfall distributions, not individual runs.
+
+## Pre-registration
+
+[`prereg.md`](prereg.md) was committed as `6f2c856` — before the first training run on
+`mvp_v1`. It fixes the evaluation matrix (splits, seeds, training sizes), the expected model
+rankings and three falsifiable predictions.
+
 ## Setup
 
 Python 3.12. The CPU build of torch comes from the PyTorch index:
