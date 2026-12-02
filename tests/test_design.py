@@ -9,6 +9,8 @@ import numpy as np
 import pytest
 
 from bowling_uq import design
+from bowling_uq.physics_prior import Lane as PriorLane
+from bowling_uq.physics_prior import predict
 from bowling_uq.schema import RELEASE_KEYS, RunInput, SchemaError, read_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,6 +123,57 @@ def test_datasets_are_immutable(tmp_path):
     design.write_dataset(cfg(), tmp_path, force=True)
 
 
+def test_aim_theta_solves_the_prior_entry_position():
+    limit = 0.05236
+    theta, clipped = design.aim_theta(8.0, 0.2, 0.15, 10.0, 0.064, limit)
+    assert not clipped and abs(theta) <= limit
+    hit = predict(8.0, 0.2, 0.15, theta, 10.0, lane=PriorLane(side_limit=math.inf))
+    assert hit.entry_x == pytest.approx(0.064, abs=1e-6)
+
+
+def test_aim_theta_clips_unreachable_targets_to_the_right_sign():
+    limit = 0.05236
+    assert design.aim_theta(8.0, 0.2, 0.15, 10.0, 10.0, limit) == (limit, True)
+    assert design.aim_theta(8.0, 0.2, 0.15, 10.0, -10.0, limit) == (-limit, True)
+
+
+def test_aimed_config_is_reproducible_and_matches_the_sobol_targets():
+    c = cfg(noise="none", n_design=16, repeats=1, aim={"entry_x": [-0.2, 0.2]})
+    rows, _ = design.generate(c)
+    again, _ = design.generate(c)
+    assert rows == again
+    limit = BOX["theta"][1]
+    assert all(abs(r.nominal.theta) <= limit for r in rows)
+
+    design_box = dict(BOX, theta=c.aim["entry_x"])
+    targets = design.sobol_points(c.n_design, design_box, c.seed)[:, RELEASE_KEYS.index("theta")]
+    lane = PriorLane(side_limit=math.inf)
+    for row in rows:
+        target = float(targets[row.design_id])
+        theta, clipped = design.aim_theta(
+            row.nominal.v, row.nominal.x0, row.nominal.h0, row.nominal.omega_z, target, limit
+        )
+        if not clipped:
+            hit = predict(
+                row.nominal.v,
+                row.nominal.x0,
+                row.nominal.h0,
+                row.nominal.theta,
+                row.nominal.omega_z,
+                lane=lane,
+            )
+            assert row.nominal.theta == pytest.approx(theta, abs=1e-12)
+            assert hit.entry_x == pytest.approx(target, abs=1e-6)
+
+
+def test_aimed_config_validation():
+    with pytest.raises(SchemaError):
+        cfg(aim={"entry_x": [-0.2, 0.2], "pocket": 0.064})
+    asymmetric = dict(BOX, theta=[-0.02, 0.05236])
+    with pytest.raises(SchemaError):
+        cfg(box=asymmetric, aim={"entry_x": [-0.2, 0.2]})
+
+
 def test_sim_overrides_must_name_existing_settings():
     s = design.sim_settings(cfg(sim={"dt": 0.005, "oil": {"mu_oil": 0.05}}))
     assert s["dt"] == 0.005 and s["oil"]["mu_oil"] == 0.05 and s["oil"]["mu_dry"] == 0.2
@@ -152,7 +205,8 @@ def test_configs_in_the_repo_are_valid():
     for path in sorted((ROOT / "configs").glob("design_*.yaml")):
         c = design.DesignConfig.load(path)
         design.sim_settings(c)
-        assert math.log2(c.n_design).is_integer() or c.n_design < 64, f"{path.name}: prefer a power of 2"
+        pow2 = math.log2(c.n_design).is_integer() or c.n_design < 64
+        assert pow2 or c.dataset_id.startswith("pilot"), f"{path.name}: prefer a power of 2"
 
 
 def test_bad_configs_are_rejected():

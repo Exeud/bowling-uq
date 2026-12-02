@@ -3,7 +3,7 @@
   "config": {
     "dataset_id": "sample",
     "seed": 20261202,
-    "n_design": 16,
+    "n_design": 48,
     "repeats": 3,
     "noise": "both",
     "box": {
@@ -28,8 +28,14 @@
         30.0
       ]
     },
+    "aim": {
+      "entry_x": [
+        -0.35,
+        0.45
+      ]
+    },
     "sim": {
-      "dt": 0.01
+      "dt": 0.005
     },
     "noise_params": {}
   },
@@ -52,16 +58,17 @@
     ],
     "mu_oil_scale_sigma": 0.05
   },
-  "n_runs": 48,
+  "n_runs": 144,
   "clipped": {
     "v": 0,
     "h0": 0,
-    "omega_z": 1
+    "omega_z": 3,
+    "theta_aim": 1
   },
-  "inputs_sha256": "15328c6fdc0a0bf32c161d97152233f22888ef13dd96dacc1bf32166c6ac653f",
-  "settings_sha256": "29e83f41c929c5b195f861a46ab9a9356fcdc5d44658220d54baeef0074fe574",
+  "inputs_sha256": "9363b36b047f8b896ab4cb881c30574dfe5dffbd08d431191872cef5a9baac25",
+  "settings_sha256": "1edb43f7519be03af5ae23b7acccb70f0900a8e4e81aff1b5ed41091821415d4",
   "bowling_uq_version": "0.1.0",
-  "bowling_uq_commit": "c39af719d193e18e1db9af261f09eeacf2829aba",
+  "bowling_uq_commit": "ff4cf2c3bb4aae1e4c91d9c64548ebfcd62b6bb5",
   "python": "3.12.10",
   "numpy": "2.5.5",
   "scipy": "1.18.1"

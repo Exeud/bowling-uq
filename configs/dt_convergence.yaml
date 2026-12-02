@@ -1,0 +1,15 @@
+# Dt convergence study (WP2.1, plan 5.2): no noise, one repeat; compared per design point across dt.
+# Box = the provisional WP2.2 box (theta +-1 deg, F19) so the pinfall metric sees pin hits.
+# 128 points rather than 50: the run cost is negligible and hook-strength bins need the rows.
+# Copied per dt into data/dt_study_<dt>/ with sim_settings.json "dt" edited.
+dataset_id: dt_study
+seed: 2101
+n_design: 128
+repeats: 1
+noise: none
+box:
+  v: [6.0, 10.0]
+  x0: [0.0, 0.4]
+  h0: [0.10, 0.20]
+  theta: [-0.017453, 0.017453]
+  omega_z: [0.0, 30.0]

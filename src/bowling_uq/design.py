@@ -14,6 +14,11 @@ Design: a scrambled Sobol sequence (``scipy.stats.qmc``) over the box, taken as 
 ``rng_for(seed, 1, design_id, repeat_idx)``, so they do not depend on ``n_design``, ``repeats`` or
 the order of generation. Values are float64 in the file; Unity reads them as float32.
 
+Aimed designs reinterpret the Sobol ``theta`` coordinate as a target lateral position at the
+head-pin plane. The closed-form physics prior is inverted for each design point so its predicted
+entry position matches that target, with the symmetric ``box.theta`` interval acting as the clip
+limit. Release noise is then applied to the solved nominal angle exactly as for an unaimed design.
+
 Usage::
 
     python -m bowling_uq.design configs/design_mvp.yaml [--out-root data] [--force]
@@ -35,9 +40,12 @@ from typing import Any
 import numpy as np
 import scipy
 import yaml
+from scipy.optimize import brentq
 from scipy.stats import qmc
 
 from bowling_uq import __version__
+from bowling_uq.physics_prior import Lane as PriorLane
+from bowling_uq.physics_prior import predict
 from bowling_uq.schema import (
     RELEASE_KEYS,
     Deck,
@@ -83,6 +91,7 @@ class DesignConfig:
     repeats: int
     noise: str
     box: dict[str, list[float]]
+    aim: dict[str, Any] = field(default_factory=dict)
     sim: dict[str, Any] = field(default_factory=dict)
     noise_params: dict[str, Any] = field(default_factory=dict)
 
@@ -109,6 +118,19 @@ class DesignConfig:
         for key, (lo, hi) in self.box.items():
             if not lo <= hi:
                 raise SchemaError(f"box.{key}: lower bound above upper bound")
+        if self.aim:
+            unknown = set(self.aim) - {"entry_x"}
+            if unknown:
+                raise SchemaError(f"aim: unknown key(s) {sorted(unknown)}")
+            try:
+                aim_lo, aim_hi = self.aim["entry_x"]
+            except (KeyError, TypeError, ValueError) as e:
+                raise SchemaError("aim.entry_x must be [lo, hi]") from e
+            if not aim_lo <= aim_hi:
+                raise SchemaError("aim.entry_x: lower bound above upper bound")
+            theta_lo, theta_hi = self.box["theta"]
+            if theta_lo != -theta_hi or theta_hi <= 0:
+                raise SchemaError("aimed designs require box.theta to be symmetric [-L, L] with L > 0")
         check_override_keys(DEFAULT_NOISE_PARAMS, self.noise_params, "noise_params")
 
     def resolved_noise_params(self) -> dict[str, Any]:
@@ -134,6 +156,25 @@ def sobol_points(n: int, box: dict[str, list[float]], seed: int) -> np.ndarray:
     return qmc.scale(unit, lo, hi) if np.all(hi > lo) else lo + unit * (hi - lo)
 
 
+def aim_theta(
+    v: float, x0: float, h0: float, omega_z: float, target_x: float, limit: float
+) -> tuple[float, bool]:
+    """Solve the prior's head-pin entry position for ``theta``, clipped to ``±limit``."""
+    lane = PriorLane(side_limit=math.inf)
+
+    def residual(theta: float) -> float:
+        entry_x = predict(v, x0, h0, theta, omega_z, lane=lane).entry_x
+        if entry_x is None:
+            raise RuntimeError("physics prior did not reach the head-pin plane")
+        return entry_x - target_x
+
+    if residual(-limit) > 0:
+        return -limit, True
+    if residual(limit) < 0:
+        return limit, True
+    return float(brentq(residual, -limit, limit, xtol=1e-9)), False
+
+
 def sim_settings(cfg: DesignConfig, defaults_path: Path = DEFAULT_SETTINGS) -> dict[str, Any]:
     """Unity defaults (written by the harness) + the config's overrides + the noise model name."""
     with open(defaults_path, encoding="utf-8") as f:
@@ -152,9 +193,22 @@ def generate(cfg: DesignConfig) -> tuple[list[RunInput], dict[str, int]]:
     m_lo, m_hi = params["pin_mass_range"]
     clipped = dict.fromkeys(RELEASE_MIN, 0)
     rows: list[RunInput] = []
+    aimed = bool(cfg.aim)
+    design_box = dict(cfg.box)
+    if aimed:
+        design_box["theta"] = list(cfg.aim["entry_x"])
+        clipped["theta_aim"] = 0
 
-    for design_id, point in enumerate(sobol_points(cfg.n_design, cfg.box, cfg.seed)):
-        nominal = Release(**{k: float(v) for k, v in zip(RELEASE_KEYS, point, strict=True)})
+    for design_id, point in enumerate(sobol_points(cfg.n_design, design_box, cfg.seed)):
+        values = {k: float(v) for k, v in zip(RELEASE_KEYS, point, strict=True)}
+        if aimed:
+            limit = cfg.box["theta"][1]
+            values["theta"], hit_limit = aim_theta(
+                values["v"], values["x0"], values["h0"], values["omega_z"], values["theta"], limit
+            )
+            if hit_limit:
+                clipped["theta_aim"] += 1
+        nominal = Release(**values)
         for repeat in range(cfg.repeats):
             rng = rng_for(cfg.seed, 1, design_id, repeat)
             release = nominal
@@ -209,9 +263,10 @@ def write_dataset(cfg: DesignConfig, out_root: str | Path, force: bool = False) 
     with open(out / "sim_settings.json", "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(settings, indent=2) + "\n")
     write_jsonl(out / "inputs.jsonl", rows)
+    config_meta = {k: getattr(cfg, k) for k in cfg.__dataclass_fields__ if k != "aim" or cfg.aim}
     meta = {
         "schema": "bowling-uq.design.v1",
-        "config": {k: getattr(cfg, k) for k in cfg.__dataclass_fields__},
+        "config": config_meta,
         "noise_components": list(NOISE_MODELS[cfg.noise]),
         "noise_params": cfg.resolved_noise_params(),
         "n_runs": len(rows),

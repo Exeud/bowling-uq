@@ -1,0 +1,18 @@
+# WP2.3 pilot: 100 design points x 10 repeats, noise both, aimed box (WP2.2), dt from WP2.1.
+# theta is solved per design point from the physics prior so the predicted entry_x hits a target
+# drawn uniformly from aim.entry_x (right-handed pocket at +0.064 m); box.theta is the clip limit.
+dataset_id: pilot_v1
+seed: 2301
+n_design: 100
+repeats: 10
+noise: both
+box:
+  v: [6.0, 10.0]
+  x0: [0.0, 0.4]
+  h0: [0.10, 0.20]
+  theta: [-0.05236, 0.05236]
+  omega_z: [0.0, 30.0]
+aim:
+  entry_x: [-0.35, 0.45]
+sim:
+  dt: 0.005

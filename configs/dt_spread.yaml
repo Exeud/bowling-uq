@@ -1,0 +1,14 @@
+# Dt study, part 2 (WP2.1, F18): release noise, repeats per design point. Measures whether coarse
+# dt amplifies the within-point spread of entry outcomes (landing quantization) against the
+# same realised inputs at the reference dt. Copied per dt into data/dt_spread_<dt>/.
+dataset_id: dt_spread
+seed: 2102
+n_design: 32
+repeats: 8
+noise: release
+box:
+  v: [6.0, 10.0]
+  x0: [0.0, 0.4]
+  h0: [0.10, 0.20]
+  theta: [-0.017453, 0.017453]
+  omega_z: [0.0, 30.0]

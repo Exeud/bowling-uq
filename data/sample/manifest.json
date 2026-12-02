@@ -1,19 +1,19 @@
 {
   "schema": "bowling-uq.manifest.v1",
   "dataset_id": "sample",
-  "created_utc": "2026-12-02T13:43:12.6617568Z",
-  "finished_utc": "2026-12-02T13:43:14.6124788Z",
+  "created_utc": "2026-12-02T16:50:22.4905088Z",
+  "finished_utc": "2026-12-02T16:50:35.1269716Z",
   "host": "EXEUDATION",
   "invocation": "batch",
   "unity_version": "6000.3.19f1",
-  "exeu6_commit": "9290d58fad792d18fc04e4b9e07208181ab91119",
+  "exeu6_commit": "d5321400452a03d4cfd77bf88f5194c52175c7e5",
   "exeu6_dirty": true,
-  "harness_dirty": true,
+  "harness_dirty": false,
   "scene_path": "Assets/Experiences/Bowling/Scenes/BowlingSim.unity",
   "scene_sha256": "5aa26aaef251d1994412697e3ee830003939a5d3a5e5897f70b65d5f9eb7dc8a",
-  "settings_sha256": "29e83f41c929c5b195f861a46ab9a9356fcdc5d44658220d54baeef0074fe574",
-  "inputs_sha256": "15328c6fdc0a0bf32c161d97152233f22888ef13dd96dacc1bf32166c6ac653f",
-  "outputs_sha256": "1a75aceb7913675bf4af77092a4c4e60780c3f2595091f1b39fa99cc1732c384",
+  "settings_sha256": "1edb43f7519be03af5ae23b7acccb70f0900a8e4e81aff1b5ed41091821415d4",
+  "inputs_sha256": "9363b36b047f8b896ab4cb881c30574dfe5dffbd08d431191872cef5a9baac25",
+  "outputs_sha256": "dac6186ab3d5b1ba991cdfb279dc563b8279f273d261da7bec6e81b79a7d06eb",
   "outputs_file": "outputs.jsonl",
   "reset_mode": "fresh_scene",
   "statics": [
@@ -60,10 +60,10 @@
     "release_line_offset_y": -0.00500679
   },
   "rack_settle": {
-    "steps": 200,
-    "dt": 0.01,
+    "steps": 400,
+    "dt": 0.005,
     "max_drop": 0.00597810745,
-    "max_planar_shift": 0.000423430844,
+    "max_planar_shift": 0.000419616146,
     "max_tilt": 0.0,
     "asleep": 10
   },
@@ -181,15 +181,15 @@
   "global_problems": [],
   "material_problems": [],
   "counts": {
-    "inputs": 48,
-    "outputs": 48,
+    "inputs": 144,
+    "outputs": 144,
     "errors": 0,
     "timeouts": 0,
     "counter_disagree": 0,
-    "gutters": 31,
-    "strikes": 0,
-    "entry_extrapolated": 11
+    "gutters": 17,
+    "strikes": 3,
+    "entry_extrapolated": 65
   },
-  "total_wall_s": 1.6874474,
-  "mean_wall_ms": 27.074645833333335
+  "total_wall_s": 12.392060299999999,
+  "mean_wall_ms": 83.289622916666673
 }

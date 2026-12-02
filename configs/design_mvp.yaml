@@ -1,4 +1,6 @@
-# Main MVP dataset (WP2.5). The box is provisional: WP2.2 fixes it from the throw log.
+# Main MVP dataset (WP2.5): aimed box (WP2.2), dt from WP2.1.
+# theta is solved per design point from the physics prior so the predicted entry_x hits a target
+# drawn uniformly from aim.entry_x (right-handed pocket at +0.064 m); box.theta is the clip limit.
 # SI units throughout: m, s, rad, rad/s (theta +-3 deg = +-0.05236 rad).
 dataset_id: mvp_v1
 seed: 20261202
@@ -11,5 +13,7 @@ box:
   h0: [0.10, 0.20]
   theta: [-0.05236, 0.05236]
   omega_z: [0.0, 30.0]
+aim:
+  entry_x: [-0.35, 0.45]
 sim:            # overrides on configs/sim_settings_default.json (keys must exist there)
-  dt: 0.01      # provisional until the dt convergence study (WP2.1)
+  dt: 0.005     # WP2.1 dt study (results/dt_study.md)

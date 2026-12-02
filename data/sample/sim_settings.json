@@ -2,7 +2,7 @@
   "schema": "bowling-uq.sim_settings.v1",
   "scene": "Assets/Experiences/Bowling/Scenes/BowlingSim.unity",
   "lane_path": "BowlingLanes3up/Lane2",
-  "dt": 0.01,
+  "dt": 0.005,
   "t_max": 8.0,
   "slip_epsilon": 0.02,
   "rack_settle_time": 2.0,
