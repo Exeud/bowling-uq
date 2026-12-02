@@ -55,7 +55,11 @@ def test_prior_agrees_with_the_unity_harness_on_the_sample():
         dx.append(r.entry_x - p.entry_x)
         da.append(r.entry_angle - p.entry_angle)
     assert np.sqrt(np.mean(np.square(dx))) < 0.01, "entry_x within 1 cm RMS"
-    assert np.degrees(np.sqrt(np.mean(np.square(da)))) < 0.2, "entry angle within 0.2 deg RMS"
+    # Tolerance 0.5 deg, not the 0.2 deg the no-hop rows achieve: the landing contact is
+    # quantized to dt steps (and applied above the lane, F15), so the friction impulse at
+    # landing is non-smooth in h0 - near-identical repeats differ by ~0.7 deg at dt 0.01
+    # (assessment F18). The prior is smooth and cannot follow that; it converges with dt.
+    assert np.degrees(np.sqrt(np.mean(np.square(da)))) < 0.5, "entry angle within 0.5 deg RMS"
 
 
 def test_toy_simulator_writes_a_loadable_dataset(tmp_path):
