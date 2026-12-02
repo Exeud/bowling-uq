@@ -325,8 +325,10 @@ informative T-B result.
 
 ## Reproduce
 
-The dataset `data/mvp_v1` (17 MB) comes from the Unity harness. Unity is not needed to rebuild
-every number and figure from it:
+The dataset `data/mvp_v1` (17 MB) comes from the Unity harness. Download it as
+[`mvp_v1.zip`](https://github.com/Exeud/bowling-uq/releases/download/v0.1.0/mvp_v1.zip)
+(4.8 MB, a release asset of `v0.1.0`) and unzip it into `data/` so that `data/mvp_v1/outputs.jsonl`
+exists. Unity is not needed to rebuild every number and figure from it:
 
 ```bash
 scripts/reproduce.sh          # or: pwsh scripts/reproduce.ps1
