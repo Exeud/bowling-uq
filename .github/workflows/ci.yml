@@ -28,3 +28,8 @@ jobs:
         run: pytest
       - name: Train smoke
         run: python -m bowling_uq.train configs/train_smoke.yaml --out ${{ runner.temp }}/runs
+      - name: Evaluate smoke outputs
+        run: |
+          python -m bowling_uq.evaluate --runs ${{ runner.temp }}/runs/smoke --out ${{ runner.temp }}/eval
+          python -m bowling_uq.figures --results ${{ runner.temp }}/eval --runs ${{ runner.temp }}/runs/smoke --out ${{ runner.temp }}/figs
+          python scripts/make_tables.py --results ${{ runner.temp }}/eval --readme ${{ runner.temp }}/README.md
