@@ -1,16 +1,16 @@
 # Unity harness snapshot
 
-Copied from exeu6 `Assets/Experiences/Bowling/Scripts/Sim` on 2026-12-02 10:18 UTC.
+Copied from exeu6 `Assets/Experiences/Bowling/Scripts/Sim` on 2026-12-02 14:57 UTC.
 
-- exeu6 commit: `9290d58fad792d18fc04e4b9e07208181ab91119`
-- harness folder had uncommitted changes: **True**
+- exeu6 commit: `d5321400452a03d4cfd77bf88f5194c52175c7e5`
+- harness folder had uncommitted changes: **False**
 
 | File | SHA-256 (16) |
 |---|---|
 | `BallLaneFriction.cs` | `e6b935aa80b58c82` |
 | `BodySetup.cs` | `ce85681da2d146ad` |
 | `Editor/BowlingSimBatch.cs` | `959b290a880f6aa6` |
-| `Editor/BowlingSimMenu.cs` | `51ec89db3703df7f` |
+| `Editor/BowlingSimMenu.cs` | `8fa8fe4591fefc75` |
 | `Editor/DeterminismAudit.cs` | `d9a2eba6e5fde070` |
 | `Editor/EditorEnv.cs` | `b874da247711099a` |
 | `Editor/ExeudVR.BowlingSim.EditorTools.asmdef` | `2a5307c5ec7dc764` |
@@ -27,6 +27,7 @@ Copied from exeu6 `Assets/Experiences/Bowling/Scripts/Sim` on 2026-12-02 10:18 U
 | `OilPattern.cs` | `0988c297e85657a9` |
 | `PinCounter.cs` | `00d5307a281d393d` |
 | `ReleaseKinematics.cs` | `1d513359624b9d1f` |
+| `ReleaseObserver.cs` | `4f313650f0d7f040` |
 | `RunInput.cs` | `08e6aad13a22b216` |
 | `RunOutput.cs` | `adb0d8b6a319a7ef` |
 | `SimRunner.cs` | `9c5835a274316f3f` |

@@ -73,6 +73,20 @@ namespace ExeudVR.BowlingSim.EditorTools
         [MenuItem(Root + "Determinism audit + timing (WP1.11)", false, 22)]
         public static void Audit() { if (Ready()) Guard(() => DeterminismAudit.RunAndReport(new SimSettings())); }
 
+        [MenuItem(Root + "Throw logger: add to selected lane (WP1.8)", false, 30)]
+        public static void AddThrowLogger()
+        {
+            if (Selection.activeGameObject == null)
+            {
+                Debug.LogError("[BowlingSim] Select a lane root (e.g. Lane2) first.");
+                return;
+            }
+            var observer = Selection.activeGameObject.GetComponent<ReleaseObserver>();
+            if (observer == null) observer = Undo.AddComponent<ReleaseObserver>(Selection.activeGameObject);
+            observer.LaneRoot = Selection.activeGameObject.transform;
+            Debug.Log("[BowlingSim] ReleaseObserver on '" + Selection.activeGameObject.name + "': enter Play and throw; rows append to " + observer.OutputPath);
+        }
+
         [MenuItem(Root + "Spike: edit-mode physics + contact modification (WP1.1)", false, 40)]
         public static void RunSpike()
         {
