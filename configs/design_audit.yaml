@@ -1,0 +1,12 @@
+# Determinism audit / dt study inputs: no noise, one repeat (plan 5.2 uses 50 points).
+dataset_id: dt_study_inputs
+seed: 7
+n_design: 50
+repeats: 1
+noise: none
+box:
+  v: [6.0, 10.0]
+  x0: [-0.4, 0.4]
+  h0: [0.10, 0.20]
+  theta: [-0.05236, 0.05236]
+  omega_z: [0.0, 30.0]

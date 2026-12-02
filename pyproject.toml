@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bowling-uq"
+version = "0.1.0"
+description = "Emulators with calibrated uncertainty for a PhysX tenpin bowling simulator"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+# Exact pins: each is the newest release published at least 7 days before it was pinned.
+# torch: install the CPU wheel from https://download.pytorch.org/whl/cpu (see README).
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "pandas==3.1.1",
+    "matplotlib==3.11.2",
+    "pyyaml==6.0.4",
+    "torch==2.15.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "SIM"]

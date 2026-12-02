@@ -1,0 +1,14 @@
+# Small committed dataset for CI and harness checks (WP1.9 / WP3.2). Same box as design_mvp.
+dataset_id: sample
+seed: 20261202
+n_design: 16
+repeats: 3
+noise: both
+box:
+  v: [6.0, 10.0]
+  x0: [-0.4, 0.4]
+  h0: [0.10, 0.20]
+  theta: [-0.05236, 0.05236]
+  omega_z: [0.0, 30.0]
+sim:
+  dt: 0.01

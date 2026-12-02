@@ -1,0 +1,96 @@
+{
+  "schema": "bowling-uq.sim_settings.v1",
+  "scene": "Assets/Experiences/Bowling/Scenes/BowlingSim.unity",
+  "lane_path": "BowlingLanes3up/Lane2",
+  "dt": 0.01,
+  "t_max": 8.0,
+  "slip_epsilon": 0.02,
+  "rack_settle_time": 2.0,
+  "reset_mode": "fresh_scene",
+  "noise_model": "both",
+  "ball": {
+    "prefab": "Balls/Ten lb",
+    "mass": 4.536,
+    "radius": 0.10795,
+    "linear_damping": 0.0,
+    "angular_damping": 0.005,
+    "max_angular_velocity": 50.0,
+    "solver_iterations": 24,
+    "solver_velocity_iterations": 12,
+    "sleep_threshold": 0.01,
+    "contact_offset": 0.01,
+    "collision_detection": "ContinuousSpeculative",
+    "lane_friction": "coulomb",
+    "material": {
+      "name": "BallPhysMat",
+      "dynamic_friction": 0.12,
+      "static_friction": 0.2,
+      "bounciness": 0.65,
+      "friction_combine": "Minimum",
+      "bounce_combine": "Multiply"
+    }
+  },
+  "pins": {
+    "prefab": "Pin",
+    "rack": "PinPackEmpty",
+    "default_mass": 1.6,
+    "linear_damping": 0.2,
+    "angular_damping": 0.1,
+    "max_angular_velocity": 40.0,
+    "solver_iterations": 24,
+    "solver_velocity_iterations": 12,
+    "sleep_threshold": 0.01,
+    "contact_offset": 0.01,
+    "collision_detection": "Continuous",
+    "fall_depth": 0.2,
+    "tilt_down_angle": 0.7853982,
+    "material": {
+      "name": "PinPhysMat",
+      "dynamic_friction": 0.15,
+      "static_friction": 0.35,
+      "bounciness": 0.2,
+      "friction_combine": "Average",
+      "bounce_combine": "Minimum"
+    }
+  },
+  "lane_surface": {
+    "contact_offset": 0.01
+  },
+  "oil": {
+    "oil_length": 12.44,
+    "mu_oil": 0.04,
+    "mu_dry": 0.2,
+    "taper_length": 0.0,
+    "restitution": 0.12
+  },
+  "removal": {
+    "side_fraction": 0.8,
+    "end_margin_radii": 1.0,
+    "fell_depth": 0.2
+  },
+  "settle": {
+    "quiet_time": 1.0,
+    "standing_speed": 0.02,
+    "standing_angular_speed": 0.2,
+    "lying_speed": 0.3
+  },
+  "globals": {
+    "gravity": [
+      0.0,
+      -9.81,
+      0.0
+    ],
+    "bounce_threshold": 0.5,
+    "default_contact_offset": 0.01,
+    "sleep_threshold": 0.01,
+    "default_solver_iterations": 24,
+    "default_solver_velocity_iterations": 12,
+    "default_max_angular_speed": 40.0,
+    "queries_hit_triggers": true,
+    "auto_sync_transforms": false,
+    "enhanced_determinism": true,
+    "improved_patch_friction": true,
+    "friction_type": "Patch",
+    "solver_type": "ProjectedGaussSeidel"
+  }
+}

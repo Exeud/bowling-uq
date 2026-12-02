@@ -1,0 +1,19 @@
+{
+    "name": "ExeudVR.BowlingSim",
+    "rootNamespace": "ExeudVR.BowlingSim",
+    "references": [],
+    "includePlatforms": [
+        "Editor",
+        "WebGL"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "ExeudVR"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

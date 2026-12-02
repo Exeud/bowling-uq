@@ -1,0 +1,15 @@
+# Main MVP dataset (WP2.5). The box is provisional: WP2.2 fixes it from the throw log.
+# SI units throughout: m, s, rad, rad/s (theta +-3 deg = +-0.05236 rad).
+dataset_id: mvp_v1
+seed: 20261202
+n_design: 1024
+repeats: 10
+noise: both
+box:
+  v: [6.0, 10.0]
+  x0: [-0.4, 0.4]
+  h0: [0.10, 0.20]
+  theta: [-0.05236, 0.05236]
+  omega_z: [0.0, 30.0]
+sim:            # overrides on configs/sim_settings_default.json (keys must exist there)
+  dt: 0.01      # provisional until the dt convergence study (WP2.1)

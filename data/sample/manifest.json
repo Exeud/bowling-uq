@@ -1,0 +1,195 @@
+{
+  "schema": "bowling-uq.manifest.v1",
+  "dataset_id": "sample",
+  "created_utc": "2026-12-02T09:56:35.6237113Z",
+  "finished_utc": "2026-12-02T09:56:37.2579695Z",
+  "host": "EXEUDATION",
+  "invocation": "batch",
+  "unity_version": "6000.3.19f1",
+  "exeu6_commit": "9290d58fad792d18fc04e4b9e07208181ab91119",
+  "exeu6_dirty": true,
+  "harness_dirty": true,
+  "scene_path": "Assets/Experiences/Bowling/Scenes/BowlingSim.unity",
+  "scene_sha256": "e0d7a85e9628dabed2d651663f43759b04882818cfb62ab560d9439e51461b78",
+  "settings_sha256": "29e83f41c929c5b195f861a46ab9a9356fcdc5d44658220d54baeef0074fe574",
+  "inputs_sha256": "f6c9eb6caabfdfab34b9b98a4be1a232f5e79a3ae8bdba11d55e4e2173234f08",
+  "outputs_sha256": "65c00269be98a2ea756f144aced1691228d2131b0953d4f6909d38751869206c",
+  "outputs_file": "outputs.jsonl",
+  "reset_mode": "fresh_scene",
+  "statics": [
+    "MeshCollider BowlingLanes3up/Lane1/BallRelease/01_Base",
+    "MeshCollider BowlingLanes3up/Lane1/BallRelease/01_Frame",
+    "MeshCollider BowlingLanes3up/Lane1/BallRelease/01_Inner",
+    "BoxCollider BowlingLanes3up/Lane1/Lane",
+    "MeshCollider BowlingLanes3up/Lane2/BallRelease/01_Base",
+    "MeshCollider BowlingLanes3up/Lane2/BallRelease/01_Frame",
+    "MeshCollider BowlingLanes3up/Lane2/BallRelease/01_Inner",
+    "BoxCollider BowlingLanes3up/Lane2/Lane",
+    "BoxCollider BowlingLanes3up/Lane3/Lane",
+    "MeshCollider Building/BowlArea",
+    "MeshCollider Building/LanesArea"
+  ],
+  "lane_frame": {
+    "origin": [
+      -1.47999978,
+      -1.73599911,
+      13.9400005
+    ],
+    "right": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      9.313226E-08
+    ],
+    "forward": [
+      0.0,
+      -9.313226E-08,
+      1.0
+    ],
+    "half_width": 0.525,
+    "lane_start_z": -0.0200004578,
+    "lane_end_z": 19.2799988,
+    "head_pin_z": 18.289423,
+    "head_pin_x": -1.1920929E-07,
+    "oil_boundary_z": 12.44,
+    "release_line_offset_x": 0.0199995041,
+    "release_line_offset_y": -0.00500679
+  },
+  "rack_settle": {
+    "steps": 200,
+    "dt": 0.01,
+    "max_drop": 0.00597810745,
+    "max_planar_shift": 0.000423430844,
+    "max_tilt": 0.0,
+    "asleep": 10
+  },
+  "ball": {
+    "label": "ball",
+    "layer": 10,
+    "mass": 4.536,
+    "linear_damping": 0.0,
+    "angular_damping": 0.005,
+    "max_angular_velocity": 50.0,
+    "max_depenetration_velocity": 10.0,
+    "solver_iterations": 24,
+    "solver_velocity_iterations": 12,
+    "sleep_threshold": 0.01,
+    "collision_detection": "ContinuousSpeculative",
+    "interpolation": "None",
+    "inertia_tensor": [
+      0.0211435687,
+      0.0211435687,
+      0.0211435687
+    ],
+    "center_of_mass": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "colliders": [
+      {
+        "type": "SphereCollider",
+        "contact_offset": 0.01,
+        "material": "BallPhysMat",
+        "dynamic_friction": 0.12,
+        "static_friction": 0.2,
+        "bounciness": 0.65,
+        "friction_combine": "Minimum",
+        "bounce_combine": "Multiply"
+      }
+    ]
+  },
+  "pin": {
+    "label": "pin",
+    "layer": 10,
+    "mass": 1.6,
+    "linear_damping": 0.2,
+    "angular_damping": 0.1,
+    "max_angular_velocity": 40.0,
+    "max_depenetration_velocity": 10.0,
+    "solver_iterations": 24,
+    "solver_velocity_iterations": 12,
+    "sleep_threshold": 0.01,
+    "collision_detection": "Continuous",
+    "interpolation": "None",
+    "inertia_tensor": [
+      0.0250576269,
+      0.0250935555,
+      0.00319676474
+    ],
+    "center_of_mass": [
+      -0.0006948153,
+      -0.000540579669,
+      -0.0444558673
+    ],
+    "colliders": [
+      {
+        "type": "BoxCollider",
+        "contact_offset": 0.01,
+        "material": null,
+        "dynamic_friction": null,
+        "static_friction": null,
+        "bounciness": null,
+        "friction_combine": null,
+        "bounce_combine": null
+      },
+      {
+        "type": "CapsuleCollider",
+        "contact_offset": 0.01,
+        "material": "PinPhysMat",
+        "dynamic_friction": 0.15,
+        "static_friction": 0.35,
+        "bounciness": 0.2,
+        "friction_combine": "Average",
+        "bounce_combine": "Minimum"
+      },
+      {
+        "type": "CapsuleCollider",
+        "contact_offset": 0.01,
+        "material": "PinPhysMat",
+        "dynamic_friction": 0.15,
+        "static_friction": 0.35,
+        "bounciness": 0.2,
+        "friction_combine": "Average",
+        "bounce_combine": "Minimum"
+      }
+    ]
+  },
+  "globals": {
+    "gravity": [
+      0.0,
+      -9.81,
+      0.0
+    ],
+    "bounce_threshold": 0.5,
+    "default_contact_offset": 0.01,
+    "sleep_threshold": 0.01,
+    "default_max_angular_speed": 40.0,
+    "default_solver_iterations": 24,
+    "default_solver_velocity_iterations": 12,
+    "queries_hit_triggers": true,
+    "auto_sync_transforms": false,
+    "enhanced_determinism": true,
+    "improved_patch_friction": true,
+    "friction_type": "Patch",
+    "solver_type": "ProjectedGaussSeidel"
+  },
+  "global_problems": [],
+  "material_problems": [],
+  "counts": {
+    "inputs": 36,
+    "outputs": 36,
+    "errors": 0,
+    "timeouts": 0,
+    "counter_disagree": 0,
+    "gutters": 21,
+    "strikes": 0,
+    "entry_extrapolated": 4
+  },
+  "total_wall_s": 1.3595593,
+  "mean_wall_ms": 27.179563888888886
+}

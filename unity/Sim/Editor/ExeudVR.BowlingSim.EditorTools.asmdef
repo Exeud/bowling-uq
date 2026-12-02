@@ -1,0 +1,20 @@
+{
+    "name": "ExeudVR.BowlingSim.EditorTools",
+    "rootNamespace": "ExeudVR.BowlingSim.EditorTools",
+    "references": [
+        "ExeudVR.BowlingSim"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "ExeudVR"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

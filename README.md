@@ -1,0 +1,98 @@
+# bowling-uq
+
+Emulators with calibrated uncertainty for a PhysX tenpin bowling simulator.
+
+The simulator is the bowling lane of the ExeudVR WebXR project (Unity 6, PhysX), driven by a
+deterministic harness. This repository is the Python side: it designs simulator runs, loads the
+results, and (from WP4) trains and evaluates emulators that return a **calibrated distribution over
+outcomes** for a release (ball speed, position, height, angle and spin):
+
+- **T-A trajectory:** release → (entry_x, entry_angle) at the head pin;
+- **T-B pinfall:** release → distribution over pins down (0–10) and P(strike).
+
+> **Status:** work in progress. The harness (WP1) and the data layer (WP3) are in place. Models,
+> evaluation and results come next (WP4–WP6). There are no results yet.
+
+## How it fits together
+
+```
+configs/design_*.yaml ──► bowling_uq.design ──► data/<id>/{sim_settings.json, inputs.jsonl, design.json}
+                                                         │
+                                Unity harness (Editor, edit-mode PhysX; one fresh physics scene per run)
+                                                         │
+                     data/<id>/{outputs.jsonl, manifest.json} ◄──┘
+                                                         │
+                   bowling_uq.data ──► models ──► evaluation ──► results/, figures/
+```
+
+- **Python owns all randomness.** Each input row is complete (nominal design point + realised
+  noise), and the simulator is a deterministic function of it: re-running a row gives a
+  bit-identical result.
+- **Noise is named and physical.** Bowler release scatter, pin spot and mass tolerance, and
+  optionally lane oil (plan §4.2). The outcome spread is "the distribution under noise model N".
+- **Datasets are immutable.** A change to settings or the scene means a new dataset id.
+
+## Setup
+
+Python 3.12. The CPU build of torch comes from the PyTorch index:
+
+```bash
+python -m venv .venv
+.venv/Scripts/activate            # Windows (bash: source .venv/Scripts/activate); Linux/macOS: .venv/bin/activate
+pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -e ".[dev]"
+python -c "import torch, scipy; print(torch.__version__, torch.get_num_threads())"
+```
+
+All dependencies are pinned in `pyproject.toml`. Each pin was the newest release at least 7 days
+old at the time it was pinned.
+
+## Usage
+
+```bash
+# Design a dataset (Sobol design points x seeded repeats); refuses to overwrite.
+python -m bowling_uq.design configs/design_mvp.yaml
+
+# Run it in Unity (Editor closed), from the exeu6 project:
+#   Unity.exe -batchmode -nographics -projectPath <exeu6> \
+#     -executeMethod ExeudVR.BowlingSim.EditorTools.BowlingSimBatch.Run -simData <this repo>/data/<id>
+# or from the Editor menu: ExeudVR/BowlingSim/Run dataset…
+
+# Without Unity: the toy simulator writes a schema-identical outputs.jsonl (development only).
+python -m bowling_uq.toy data/<id>
+
+# Load
+python -c "from bowling_uq import data; df = data.load_dataset('data/sample'); print(data.summary(df))"
+
+# Checks
+ruff check . && ruff format --check . && pytest
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `src/bowling_uq/schema.py` | Row types for `inputs.jsonl` / `outputs.jsonl`, strict like the C# reader |
+| `src/bowling_uq/design.py` | Sobol design, noise models, dataset writer |
+| `src/bowling_uq/data.py` | Join, per-design aggregation, splits by design point, normalisation |
+| `src/bowling_uq/seeding.py` | `seed_everything`, and keyed generators `rng_for(seed, *keys)` |
+| `src/bowling_uq/physics_prior.py` | Closed-form two-zone skid → roll model (agrees with the harness to ≈ 4 mm RMS in entry_x) |
+| `src/bowling_uq/toy.py` | Toy simulator: the prior plus a made-up pinfall, for development only |
+| `configs/` | Design configs; `sim_settings_default.json` is written by the Unity harness |
+| `data/sample/` | Small committed dataset produced by the harness (CI) |
+| `unity/Sim/` | Snapshot of the Unity harness C# (`unity/SNAPSHOT.md` records the source commit); built and run in the ExeudVR project |
+| `scripts/` | `snapshot_unity.py` (refreshes `unity/` at milestones), sample helpers |
+| `tests/` | pytest: schema contract on real harness output, design reproducibility, splits, seeding, prior |
+
+## Data contract (summary)
+
+All units are SI. Lane frame: +z down the lane from the release line, +x to the bowler's right,
++y up. `theta` is in rad (+ aims to +x), and `omega_z` is in rad/s (+ hooks to −x, for a
+right-handed bowler). Deck arrays are indexed by pin number − 1. In `pin_mask`, bit (n − 1) set
+means pin n is down. `entry_x` and `entry_angle` are null when the ball never reaches the
+head-pin plane (a gutter). `entry_extrapolated` marks entries taken from the last state before
+the first pin contact.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
