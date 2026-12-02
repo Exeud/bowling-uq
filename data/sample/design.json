@@ -1,0 +1,68 @@
+{
+  "schema": "bowling-uq.design.v1",
+  "config": {
+    "dataset_id": "sample",
+    "seed": 20261202,
+    "n_design": 16,
+    "repeats": 3,
+    "noise": "both",
+    "box": {
+      "v": [
+        6.0,
+        10.0
+      ],
+      "x0": [
+        0.0,
+        0.4
+      ],
+      "h0": [
+        0.1,
+        0.2
+      ],
+      "theta": [
+        -0.05236,
+        0.05236
+      ],
+      "omega_z": [
+        0.0,
+        30.0
+      ]
+    },
+    "sim": {
+      "dt": 0.01
+    },
+    "noise_params": {}
+  },
+  "noise_components": [
+    "release",
+    "deck"
+  ],
+  "noise_params": {
+    "release_sigma": {
+      "v": 0.1,
+      "x0": 0.01,
+      "h0": 0.01,
+      "theta": 0.003490658503988659,
+      "omega_z": 1.0
+    },
+    "spot_sigma": 0.003,
+    "pin_mass_range": [
+      1.53,
+      1.64
+    ],
+    "mu_oil_scale_sigma": 0.05
+  },
+  "n_runs": 48,
+  "clipped": {
+    "v": 0,
+    "h0": 0,
+    "omega_z": 1
+  },
+  "inputs_sha256": "15328c6fdc0a0bf32c161d97152233f22888ef13dd96dacc1bf32166c6ac653f",
+  "settings_sha256": "29e83f41c929c5b195f861a46ab9a9356fcdc5d44658220d54baeef0074fe574",
+  "bowling_uq_version": "0.1.0",
+  "bowling_uq_commit": "c39af719d193e18e1db9af261f09eeacf2829aba",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+}
