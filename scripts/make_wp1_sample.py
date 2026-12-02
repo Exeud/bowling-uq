@@ -15,7 +15,7 @@ SEED = 20261202
 N_DESIGN, REPEATS = 12, 3
 BOX = {
     "v": (6.0, 10.0),
-    "x0": (-0.4, 0.4),
+    "x0": (0.0, 0.4),
     "h0": (0.10, 0.20),
     "theta": (math.radians(-3.0), math.radians(3.0)),
     "omega_z": (0.0, 30.0),
