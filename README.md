@@ -419,9 +419,8 @@ the first pin contact.
 
 ## Use of AI tools
 
-This project was built with AI coding agents under the author's direction. The agents wrote most of the C# harness, the Python package, the
-tests and the drafts of this document. The author set the scope, made the design decisions (the
-decision log lives in the project's planning documents), ran and watched the Unity Editor checks,
+This project was built with AI coding agents under the author's direction. The author set the scope, 
+made the design decisions (the decision log lives in the project's planning documents), ran Unity Editor checks,
 and reviewed the results. AI output was not taken on trust. It was checked against evidence that
 does not depend on the model that wrote it:
 
